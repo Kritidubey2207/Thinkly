@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* Class-based dark mode (Tailwind v4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fafafa;
+  --foreground: #0a0a0a;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --border-subtle: #d4d4d8;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-elevated: #ffffff;
+  --ring: #a1a1aa;
+  --ring-offset: #fafafa;
+  --bubble-user: #e4e4e7;
+  --bubble-user-fg: #18181b;
+  --bubble-assistant: #f4f4f5;
+  --bubble-assistant-border: #d4d4d8;
+  --bubble-assistant-fg: #18181b;
+  --bubble-assistant-muted: #71717a;
+  --input-bg: #ffffff;
+  --input-border: #d4d4d8;
+  --kbd-bg: #e4e4e7;
+  --kbd-border: #d4d4d8;
+  --shadow-color: rgb(0 0 0 / 0.06);
+  --shadow-elevated: rgb(0 0 0 / 0.08);
+  --shadow-landing: 0 12px 40px rgb(0 0 0 / 0.08);
+  --destructive-border: rgb(254 202 202);
+  --destructive-bg: rgb(254 242 242);
+  --destructive-fg: rgb(185 28 28);
+  --destructive-muted: rgb(220 38 38);
+  --destructive-hover: rgb(254 226 226);
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --border-subtle: #3f3f46;
+  --surface: #18181b;
+  --surface-muted: #121214;
+  --surface-elevated: #27272a;
+  --ring: #a1a1aa;
+  --ring-offset: #09090b;
+  --bubble-user: color-mix(in oklab, #3f3f46 92%, transparent);
+  --bubble-user-fg: #fafafa;
+  --bubble-assistant: color-mix(in oklab, #27272a 55%, transparent);
+  --bubble-assistant-border: color-mix(in oklab, #3f3f46 55%, transparent);
+  --bubble-assistant-fg: #fafafa;
+  --bubble-assistant-muted: #a1a1aa;
+  --input-bg: color-mix(in oklab, #18181b 50%, transparent);
+  --input-border: #3f3f46;
+  --kbd-bg: #27272a;
+  --kbd-border: #52525c;
+  --shadow-color: rgb(0 0 0 / 0.45);
+  --shadow-elevated: rgb(0 0 0 / 0.5);
+  --shadow-landing: 0 12px 40px rgb(0 0 0 / 0.42);
+  --destructive-border: rgb(127 29 29 / 0.45);
+  --destructive-bg: rgb(69 10 10 / 0.35);
+  --destructive-fg: rgb(254 202 202);
+  --destructive-muted: rgb(252 165 165);
+  --destructive-hover: rgb(127 29 29 / 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ring: var(--ring);
+  --color-ring-offset: var(--ring-offset);
+  --color-bubble-user: var(--bubble-user);
+  --color-bubble-user-fg: var(--bubble-user-fg);
+  --color-bubble-assistant: var(--bubble-assistant);
+  --color-bubble-assistant-border: var(--bubble-assistant-border);
+  --color-bubble-assistant-fg: var(--bubble-assistant-fg);
+  --color-bubble-assistant-muted: var(--bubble-assistant-muted);
+  --color-input: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-destructive-border: var(--destructive-border);
+  --color-destructive-bg: var(--destructive-bg);
+  --color-destructive-fg: var(--destructive-fg);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-destructive-hover: var(--destructive-hover);
+}
+
+html {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Screen-reader only (live regions, etc.) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 4px 24px var(--shadow-elevated);
+}
+
+/* Custom scrollbar */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 8px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--border) 40%, transparent) 25%,
+    color-mix(in oklab, var(--muted-foreground) 25%, transparent) 50%,
+    color-mix(in oklab, var(--border) 40%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+    background: color-mix(in oklab, var(--muted-foreground) 20%, transparent);
+  }
+}
